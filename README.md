@@ -1,6 +1,6 @@
 # 1+1이 2가 아닌 순간
 
-**[웹 전시 관람하기](https://jinsiger-ship-it.github.io/what-is-one-plus-one/)**
+**[웹 전시 관람하기](https://jinsiger-ship-it.github.io/what-is-one-plus-one/?v=exhibition)**
 
 김민재 · 창의력과 문제해결
 

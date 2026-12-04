@@ -5,42 +5,76 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1+1이 2가 아닌 순간 · 김민재</title>
 <meta name="description" content="물방울, 숫자, PC방의 두 자리를 통해 더하기의 의미를 다시 보는 김민재의 웹 전시.">
-<link rel="stylesheet" href="style.css?v=gallery">
-<script defer src="art.js"></script>
-<script defer src="gallery.js"></script>
+<link rel="stylesheet" href="style.css?v=walkthrough-1">
+<script defer src="art.js?v=walkthrough-1"></script>
+<script defer src="gallery.js?v=walkthrough-1"></script>
+<script defer src="room.js?v=walkthrough-1"></script>
 </head>
 <body>
-<header><a class="logo" href="#water">1+1<span>=?</span></a>
-<nav aria-label="전시 목차">
-<a href="#water">물방울</a><a href="#type">숫자</a><a href="#seat">옆자리</a><a href="#visitor">나의 한 줄</a>
-</nav><button id="notes">전시 소개 ↗</button></header>
-<main>
-<h1>1+1이 2가 아닌 순간</h1>
-<div class="layout">
-<section class="frame" aria-label="작품">
-<canvas aria-label="두 물방울이 하나로 합쳐지는 모습"></canvas>
-<div id="inscription" hidden></div>
-<div class="transport"><button id="motion">▶ 합쳐 보기</button><input type="range" id="range" min="0" max="1000" value="0" aria-label="작품의 변화 정도"></div>
-</section>
-<article>
-<div class="index"><span id="number"></span><span>김민재</span></div>
-<h2 id="title" tabindex="-1"></h2>
-<p id="body"></p>
-<div id="idea"></div>
-<div id="form" hidden>
-<label>첫 번째 <input maxlength="14" placeholder="비 오는 날"></label>
-<label>더할 것 <input maxlength="14" placeholder="좋아하는 노래"></label>
-<label>나의 답 <input maxlength="20" placeholder="한 편의 뮤직비디오"></label>
-<small>입력한 글은 이 화면에만 표시되며 새로고침하면 지워집니다.</small>
-</div>
-<div class="bottom"><a id="prev" aria-label="이전 작품">←</a><a id="next"></a></div>
-</article>
-</div>
-<footer><span id="hint">작품을 좌우로 드래그해 보세요.</span><a href="https://github.com/jinsiger-ship-it/what-is-one-plus-one">GitHub ↗</a></footer>
-<noscript>작품을 감상하려면 JavaScript를 켜 주세요.</noscript>
+<main id="museum" aria-label="3D 전시실">
+  <canvas id="museum-canvas" tabindex="0" aria-label="전시실. WASD 또는 방향키로 이동하고 Q와 E로 시점을 돌릴 수 있습니다." aria-describedby="controls"></canvas>
+  <div class="museum-top">
+    <div>
+      <p class="credit">김민재 · 창의력과 문제해결</p>
+      <h1>1+1이 2가 아닌 순간</h1>
+    </div>
+    <div class="toolbar">
+      <button id="directory-toggle" type="button" aria-expanded="false" aria-controls="directory">작품 목록</button>
+      <button id="notes" type="button">전시 소개</button>
+    </div>
+  </div>
+  <section id="directory" class="directory" aria-label="작품 목록" hidden>
+    <button type="button" data-work="0">남은 한 방울 <span>↗</span></button>
+    <button type="button" data-work="1">나란히 쓴 1 <span>↗</span></button>
+    <button type="button" data-work="2">친구의 옆자리 <span>↗</span></button>
+    <button type="button" data-work="3">관객의 벽 <span>↗</span></button>
+  </section>
+  <p id="fallback" class="fallback" hidden>이 브라우저에서는 3D 전시실을 열 수 없어요. 작품 목록에서 감상할 수 있습니다.</p>
+  <noscript><p class="fallback">전시실을 보려면 JavaScript를 켜 주세요.</p></noscript>
+  <div id="aim" aria-hidden="true">+</div>
+  <div class="museum-bottom">
+    <div class="instructions" id="controls">
+      <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 방향키로 이동</p>
+      <p>드래그로 둘러보기 <span>·</span> 작품 클릭으로 감상</p>
+    </div>
+    <div id="touch-controls" aria-label="터치 이동">
+      <button data-move="w" aria-label="앞으로">↑</button>
+      <button data-move="a" aria-label="왼쪽">←</button>
+      <button data-move="s" aria-label="뒤로">↓</button>
+      <button data-move="d" aria-label="오른쪽">→</button>
+    </div>
+    <button id="inspect" type="button" hidden></button>
+    <div class="minimap" aria-hidden="true">
+      <span class="map-work map-water"></span><span class="map-work map-type"></span><span class="map-work map-seat"></span><span class="map-work map-visitor"></span>
+      <i id="map-player"></i>
+    </div>
+  </div>
 </main>
-<dialog><form method="dialog"><button>닫기 ×</button></form>
-<h2>더하기를 다시 읽다</h2>
+<dialog id="work-dialog" aria-labelledby="title">
+  <div class="dialog-bar"><span id="number"></span>
+    <form method="dialog"><button type="submit">전시실로 돌아가기 <span aria-hidden="true">×</span></button></form>
+  </div>
+  <div class="layout">
+    <section class="frame" aria-label="작품">
+      <canvas id="artwork-canvas" aria-label="두 물방울이 하나로 합쳐지는 모습"></canvas>
+      <div id="inscription" hidden></div>
+      <div class="transport"><button id="motion" type="button">▶ 합쳐 보기</button><input type="range" id="range" min="0" max="1000" value="0" aria-label="작품의 변화 정도"></div>
+    </section>
+    <article>
+      <h2 id="title" tabindex="-1" autofocus></h2>
+      <p id="body"></p>
+      <div id="idea"></div>
+      <div id="form" hidden>
+        <label>첫 번째 <input maxlength="14" placeholder="비 오는 날"></label>
+        <label>더할 것 <input maxlength="14" placeholder="좋아하는 노래"></label>
+        <label>나의 답 <input maxlength="20" placeholder="한 편의 뮤직비디오"></label>
+        <small>입력한 글은 이 화면에만 표시되며 새로고침하면 지워집니다.</small>
+      </div>
+    </article>
+  </div>
+</dialog>
+<dialog id="notes-dialog" aria-labelledby="notes-title"><form method="dialog"><button>닫기 ×</button></form>
+<h2 id="notes-title">더하기를 다시 읽다</h2>
 <p>컴퓨터공학을 공부하고 PC방에서 일하는 김민재입니다. PC방에서 “두 자리 있어요?”라는 말을 들으면 빈자리 개수와 함께 두 사람 사이의 거리도 보게 됩니다. 같은 두 자리인데 왜 옆자리일 때 의미가 달라질까요?</p>
 <p>이 질문에서 출발해 ‘더한다’는 말을 합치기, 이어 쓰기, 곁에 두기로 바꿔 봤습니다. 하나의 질문에서 여러 해석을 꺼내는 <b>발산적 사고</b>와 익숙한 요소를 새롭게 결합하는 <b>융합</b>을 작품으로 표현했습니다.</p>
 <p>마지막 벽에는 관객이 직접 두 가지를 더할 수 있도록 빈칸을 남겼습니다.</p>

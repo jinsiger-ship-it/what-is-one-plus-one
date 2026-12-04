@@ -1,5 +1,4 @@
-const canvas=document.querySelector('canvas');
-const ctx=canvas.getContext('2d');
+const canvas=document.querySelector('#artwork-canvas');
 const surface=document.createElement('canvas');
 const gl=surface.getContext('webgl',{antialias:false});
 let program;
@@ -63,11 +62,12 @@ if(gl){
     gl.vertexAttribPointer(attr,2,gl.FLOAT,false,0,0);
   }else program=null;
 }
-function water(w,h,t){
+function water(ctx,w,h,t){
+  const target=ctx.canvas;
   if(program && !gl.isContextLost()){
-    if(surface.width!==canvas.width || surface.height!==canvas.height){
-      surface.width=canvas.width;
-      surface.height=canvas.height;
+    if(surface.width!==target.width || surface.height!==target.height){
+      surface.width=target.width;
+      surface.height=target.height;
       gl.viewport(0,0,surface.width,surface.height);
     }
     gl.uniform2f(gl.getUniformLocation(program,'size'),surface.width,surface.height);
@@ -84,7 +84,7 @@ function water(w,h,t){
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
   }
 }
-function typeArt(w,h,t){
+function typeArt(ctx,w,h,t){
   ctx.fillStyle='#ffe6cc';
   ctx.fillRect(0,0,w,h);
   const size=Math.min(w*.46,h*.83);
@@ -105,8 +105,8 @@ function typeArt(w,h,t){
     ctx.restore();
   }
 }
-function seatsArt(w,h,t){
-  const ratio=canvas.width/w;
+function seatsArt(ctx,w,h,t){
+  const ratio=ctx.canvas.width/w;
   const c=Math.cos(.41),s=Math.sin(.41);
   const scale=Math.min(w/11.2,h/7.3);
   const project=([x,y,z])=>[w/2+(x*c-y*s)*scale,h*.46+((x*s+y*c)*.52+(.83-z)*.855)*scale];
@@ -191,16 +191,25 @@ function seatsArt(w,h,t){
     station(x+.1,-1.18,dir<0?12:13,true);
   }
 }
-function paint(index,t){
-  if(index===3)return;
-  const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(devicePixelRatio,2);
-  if(!w||!h)return;
-  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){
-    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+function renderArt(target,index,t,width,height,pixelRatio=1){
+  if(index>=3||!width||!height)return;
+  const targetWidth=Math.round(width*pixelRatio);
+  const targetHeight=Math.round(height*pixelRatio);
+  if(target.width!==targetWidth||target.height!==targetHeight){
+    target.width=targetWidth;
+    target.height=targetHeight;
   }
-  ctx.save();
-  ctx.scale(canvas.width/w,canvas.height/h);
-  ctx.clearRect(0,0,w,h);
-  [water,typeArt,seatsArt][index](w,h,t);
-  ctx.restore();
+  const context=target.getContext('2d');
+  context.save();
+  context.scale(target.width/width,target.height/height);
+  context.clearRect(0,0,width,height);
+  if(index===0){
+    context.fillStyle='#badde9';
+    context.fillRect(0,0,width,height);
+  }
+  [water,typeArt,seatsArt][index](context,width,height,t);
+  context.restore();
+}
+function paint(index,t){
+  renderArt(canvas,index,t,canvas.clientWidth,canvas.clientHeight,Math.min(devicePixelRatio,2));
 }

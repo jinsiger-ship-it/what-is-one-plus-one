@@ -6,7 +6,7 @@ const works=[
 ];
 const byId=id=>document.getElementById(id);
 const range=byId('range'), motion=byId('motion');
-const links=[...document.querySelectorAll('nav a')];
+const workDialog=byId('work-dialog');
 const fields=[...document.querySelectorAll('label input')];
 const positions=[0,0,0];
 let index,frame,drag;
@@ -67,36 +67,53 @@ function inscribe(){
   });
 }
 byId('form').oninput=inscribe;
-function show(){
+function openWork(workIndex){
+  if(workDialog.open)return;
   stop();
   drag=null;
-  index=Math.max(0,works.findIndex(work=>'#'+work[0]===location.hash));
+  index=workIndex;
   const [,title,body,concept,description,,alt]=works[index];
   const visitor=index===3;
-  links.forEach((link,i)=>i===index?link.setAttribute('aria-current','page'):link.removeAttribute('aria-current'));
   byId('title').textContent=title;
-  byId('number').textContent=visitor?'관객의 벽':'작품 0'+(index+1)+' / 03';
+  byId('number').textContent=visitor?'관객의 벽':'작품 '+(index+1)+' / 3';
   byId('body').textContent=body;
-  byId('prev').href=links[(index+3)%4].hash;
-  byId('next').href=links[(index+1)%4].hash;
-  byId('next').textContent=(visitor?'첫 작품으로':works[index+1][1])+' →';
   byId('inscription').hidden=byId('form').hidden=!visitor;
   byId('idea').hidden=canvas.hidden=document.querySelector('.transport').hidden=visitor;
-  byId('hint').textContent=visitor?'':'작품을 가운데로 끌거나 슬라이더를 움직여 보세요.';
   if(visitor)inscribe();
   else{
     const label=document.createElement('b');
     label.textContent=concept;
     byId('idea').replaceChildren(label,description);
     canvas.setAttribute('aria-label',alt);
-    update(positions[index]);
   }
+  directory.hidden=true;
+  directoryToggle.setAttribute('aria-expanded','false');
+  workDialog.showModal();
+  if(!visitor)update(positions[index]);
 }
-byId('notes').onclick=()=>document.querySelector('dialog').showModal();
-window.addEventListener('hashchange',()=>{
-  show();
-  byId('title').focus({preventScroll:true});
-  window.scrollTo(0,0);
+workDialog.addEventListener('close',()=>{
+  stop();
+  drag=null;
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  if(!byId('museum-canvas').hidden)byId('museum-canvas').focus({preventScroll:true});
+  else directoryToggle.focus({preventScroll:true});
 });
-show();
-new ResizeObserver(()=>paint(index,positions[index])).observe(canvas);
+const directoryToggle=byId('directory-toggle');
+const directory=byId('directory');
+directoryToggle.onclick=()=>{
+  directory.hidden=!directory.hidden;
+  directoryToggle.setAttribute('aria-expanded',String(!directory.hidden));
+};
+for(const button of directory.querySelectorAll('[data-work]')){
+  button.onclick=()=>openWork(Number(button.dataset.work));
+}
+byId('notes').onclick=()=>byId('notes-dialog').showModal();
+function openLinkedWork(){
+  const linked=works.findIndex(work=>'#'+work[0]===location.hash);
+  if(linked>=0)openWork(linked);
+}
+window.addEventListener('hashchange',openLinkedWork);
+openLinkedWork();
+new ResizeObserver(()=>{
+  if(workDialog.open&&index!==3)paint(index,positions[index]);
+}).observe(canvas);

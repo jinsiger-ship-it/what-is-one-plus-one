@@ -1,1 +1,1 @@
-# what-s-one-plus-one
+# what-is-one-plus-one

@@ -1,213 +1,46 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="손님 요청이 한꺼번에 들어왔다. 우선순위를 정하고, 문제를 확인하고, 동료와 역할을 나누는 PC방 알바 체험.">
-  <meta name="theme-color" content="#10111a">
-  <title>PC방 알바 체험 | 1+1=?</title>
-  <style>
-    :root{color-scheme:dark;--bg:#10111a;--panel:#181b28;--border:#35394c;--text:#f3f3fa;--muted:#b5bbd0;--lime:#ddff6b;--blue:#9faaff;--dark:#191e12}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
-    h1,h2,h3,p,ol,ul,dl,dd{margin:0} h1,h2,h3{line-height:1.18;letter-spacing:-.055em} a{color:inherit;text-underline-offset:.2em} [hidden]{display:none!important}
-    button{font:inherit;cursor:pointer} button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px} h2[tabindex]:focus{outline:none}
-    .wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto} .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--border)}
-    .brand,.code,.step-label{font-family:ui-monospace,Consolas,monospace} .brand{color:var(--lime);font-weight:800;font-size:1.25rem;text-decoration:none} .top a:last-child{color:var(--muted);font-size:.9rem}
-    .hero{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(2rem,7vw,6rem);align-items:center;padding-block:clamp(2.8rem,7vw,6rem)}
-    h1{font-size:clamp(3.25rem,8vw,6.5rem);line-height:.98} h1 span{color:var(--lime);display:block;margin-top:.14em} .hero p{margin-top:1.35rem;max-width:34ch;color:var(--muted)}
-    .start,.next{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--lime);color:var(--dark);padding:.72rem 1.2rem;border:1px solid var(--lime);border-radius:.55rem;font-weight:800;text-decoration:none}
-    .start{margin-top:1.45rem} .start:hover,.next:hover{background:#efffae} .time{font-size:.85rem;color:var(--muted);margin-left:.7rem}
-    .floor{background:linear-gradient(145deg,#232639,#171926 69%);border:1px solid var(--border);border-radius:1.15rem;padding:clamp(1rem,4vw,1.8rem);box-shadow:0 16px 48px #07080e80}
-    .floor-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--muted)} .floor-head strong{color:var(--text)}
-    .seats{margin-block:1.45rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.seat{display:grid;place-content:center;text-align:center;min-height:4rem;border:1px solid var(--border);border-radius:.55rem;color:var(--muted);background:#141622;font-size:.83rem}.seat b{font-size:1rem}.seat.issue{color:#ffbfd1;border-color:#a65b77;background:#352438}.seat.order{color:var(--lime);border-color:#6d803d;background:#282d23}
-    .counter{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;border:1px dashed #626a84;border-radius:.55rem;color:var(--blue);font-size:.83rem}
-    .experience{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:1.2rem;padding-block:2rem 3rem;border-top:1px solid var(--border);scroll-margin-top:1rem;align-items:start}
-    .game,.queue{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:1rem;padding:clamp(1rem,3vw,2rem)} .queue{padding:1.15rem}
-    .step-label{color:var(--lime);font-size:.85rem;margin-bottom:.5rem}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1.4rem}.progress span{height:.3rem;border-radius:1rem;background:var(--border)}.progress .filled{background:var(--lime)}
-    h2{font-size:clamp(1.55rem,4vw,2.2rem)} h3{font-size:1.18rem}.prompt{color:var(--muted);margin-top:.75rem}.options{display:grid;gap:.6rem;margin-top:1.05rem}
-    .option{display:flex;align-items:baseline;gap:.7rem;width:100%;padding:.78rem .85rem;border:1px solid var(--border);border-radius:.55rem;background:#12141f;color:var(--text);text-align:left}.option:hover:enabled{border-color:var(--blue)}.option:disabled{cursor:default;color:var(--muted)}.option[aria-pressed=true]{border-color:var(--lime);background:#293020;color:var(--text)}.option .code{color:var(--blue);font-size:.85rem;min-width:1rem}
-    .feedback{margin-top:1rem;padding:.85rem 1rem;border-left:3px solid var(--lime);background:#252c24;border-radius:0 .5rem .5rem 0}.feedback p{margin-top:.3rem;color:#e0e7d6}.next{margin-top:1.05rem}.queue ul{list-style:none;padding:0;margin-top:.65rem}.queue li{padding:.7rem 0;border-top:1px solid var(--border)}.queue li b{display:block;color:var(--blue);font-size:.85rem}.queue li span{font-size:.91rem}.queue small{display:block;color:var(--muted);padding-top:.65rem;border-top:1px solid var(--border)}
-    .recap{list-style:none;padding:0;margin-top:1rem}.recap li{padding:.7rem 0;border-top:1px solid var(--border)}.recap strong{display:block;color:var(--lime);font-size:.86rem}.recap p{color:var(--muted)}
-    .lesson{border-top:1px solid var(--border);padding-block:2rem 3.5rem;scroll-margin-top:1rem}.lesson summary{cursor:pointer;font-weight:750;font-size:1.12rem}.lesson dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}.lesson dl div{border:1px solid var(--border);border-radius:.65rem;padding:.8rem}.lesson dt{font-weight:750;color:var(--blue)}.lesson dd,.lesson p{color:var(--muted);font-size:.9rem}.lesson p{margin-top:.8rem}.footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:1.15rem 1.7rem;color:var(--muted);font-size:.85rem}
-    @media(max-width:46rem){.hero,.experience{grid-template-columns:1fr}.hero{gap:1.5rem}.floor{max-width:36rem}.lesson dl{grid-template-columns:1fr}.queue{grid-row:1}.queue ul{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}}
-    @media(max-width:23rem){.wrap{width:calc(100% - 1.5rem)}.queue ul{grid-template-columns:1fr}.time{display:block;margin:.45rem 0 0}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나이트 시프트 | PC방 알바 체험</title>
+<meta name="description" content="3D PC방에서 세 건의 요청을 처리하는 야간 근무 시뮬레이션. 김민재의 창의력과 문제해결 포트폴리오.">
+<link rel="stylesheet" href="style.css">
+<script defer src="scene.js"></script>
+<script defer src="game.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top"><a class="brand" href="#top">1+1=?</a><a href="#lesson">수업 개념 보기</a></header>
-    <main id="top">
-      <section class="hero" aria-labelledby="title">
-        <div>
-          <h1 id="title">PC방 알바<span>5분 체험</span></h1>
-          <p>손님 요청 세 가지가 한꺼번에 들어왔다. 동료 한 명과 근무 중인 당신은 무슨 일부터 처리할까?</p>
-          <a class="start" href="#experience">근무 시작하기 <span aria-hidden="true">↓</span></a><span class="time">선택 3번 · 제한 시간 없음</span>
-        </div>
-        <div class="floor" aria-label="PC방 좌석 현황">
-          <div class="floor-head"><strong>좌석 현황</strong><time class="code" datetime="19:40">19:40</time></div>
-          <div class="seats" aria-label="12번 마우스 문의, 18번 음식 주문">
-            <div class="seat"><b>11</b>이용 중</div><div class="seat issue"><b>12</b>마우스 문의</div><div class="seat"><b>13</b>이용 중</div>
-            <div class="seat"><b>16</b>이용 중</div><div class="seat"><b>17</b>빈자리</div><div class="seat order"><b>18</b>음식 주문</div>
-          </div>
-          <div class="counter"><strong>카운터</strong><span>좌석 문의 1건</span></div>
-        </div>
-      </section>
-      <section class="experience" id="experience" aria-labelledby="game-title">
-        <div class="game">
-          <p class="step-label" id="step-label">1 / 3 · 우선순위</p>
-          <div class="progress" aria-hidden="true"><span class="filled"></span><span></span><span></span></div>
-          <h2 id="game-title" tabindex="-1">어떤 요청부터 처리할까?</h2>
-          <p class="prompt" id="prompt">12번 손님은 방금 게임을 시작했고, 18번 음식은 아직 조리 전이다. 카운터 손님은 일행과 같이 앉을 자리를 찾고 있다.</p>
-          <div class="options" id="options" role="group" aria-labelledby="game-title"></div>
-          <div class="feedback" id="feedback" role="status" hidden><strong id="feedback-title"></strong><p id="feedback-text"></p></div>
-          <ol class="recap" id="recap" hidden></ol>
-          <button class="next" id="next" type="button" hidden>다음 상황 →</button>
-          <noscript><p class="prompt">선택지를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
-        </div>
-        <aside class="queue" aria-labelledby="queue-title">
-          <h3 id="queue-title">처음 들어온 요청</h3>
-          <ul><li><b>12번 좌석</b><span>“마우스가 안 움직여요.”</span></li><li><b>18번 좌석</b><span>“라면 하나 주문할게요.”</span></li><li><b>카운터</b><span>“두 명 붙어 앉을 수 있어요?”</span></li></ul>
-          <small>아르바이트 경험을 바탕으로 구성한 가상 상황이에요.</small>
-        </aside>
-      </section>
-      <details class="lesson" id="lesson">
-        <summary>내 선택은 수업의 어떤 개념과 연결될까?</summary>
-        <dl>
-          <div><dt>상황 분석</dt><dd>요청의 중요도와 긴급성을 살피고, 당장 확인해야 하는 일을 고른다.</dd></div>
-          <div><dt>문제 정의</dt><dd>마우스가 안 된다는 말에서 시작해 발생 범위를 확인하고, 가능한 원인을 좁힌다.</dd></div>
-          <div><dt>해결안 · 실행과 피드백</dt><dd>동료와 역할을 나누거나 대기 시간을 알리고, 조치 뒤에 문제가 해결됐는지 확인한다.</dd></div>
-        </dl>
-        <p>참고 · 「창의력과 문제해결」 5~6차시(상황 분석과 문제 정의), 9~10차시(질문, 실행과 피드백)</p>
-      </details>
-    </main>
-    <footer class="footer"><span>김민재 · 창의력과 문제해결</span><a href="https://github.com/jinsiger-ship-it/what-is-one-plus-one">GitHub에서 보기 ↗</a></footer>
+<header><div class="bar">
+  <a class="brand" href="#game"><span class="mark" aria-hidden="true">N</span>NIGHT SHIFT</a>
+  <nav><button id="about">제작 노트</button><button id="sound" aria-pressed="false">소리 끔</button><button id="restart">↺ 처음부터</button></nav>
+</div></header>
+<main id="game">
+  <div class="intro"><div><p class="caption">1+1=? &nbsp; / &nbsp; 김민재 · 창의력과 문제해결</p><h1>PC방 야간 근무</h1></div>
+  <div class="stats"><div>매장 시각 <strong id="clock">21:00</strong></div><div>처리한 요청 <strong id="count">0 / 3</strong></div></div></div>
+  <div class="layout">
+    <section class="map" aria-label="3D 매장">
+      <div class="mapbar"><strong><i></i> 매장 현황</strong><div class="controls"><button id="minus" aria-label="축소">−</button><button id="plus" aria-label="확대">＋</button><button id="resetView">시점 초기화</button></div></div>
+      <div class="viewport"><canvas aria-label="좌석 6개와 카운터가 있는 PC방 모형"></canvas>
+        <button class="pin" data-id="0">12번</button><button class="pin" data-id="1">18번</button><button class="pin" data-id="2">카운터</button>
+      </div>
+      <div class="mapfoot"><span>↔ 드래그로 회전</span><span id="occupancy">빈자리 16 · 17번</span></div>
+    </section>
+    <section class="panel" aria-labelledby="title">
+      <div id="phase" class="phase"></div><h2 id="title" tabindex="-1"></h2><div id="content"></div>
+      <noscript>체험하려면 JavaScript를 켜 주세요.</noscript>
+    </section>
   </div>
-  <script>
-    const stages = [
-      {
-        label: '우선순위',
-        title: '어떤 요청부터 처리할까?',
-        prompt: '12번 손님은 방금 게임을 시작했고, 18번 음식은 아직 조리 전이다. 카운터 손님은 일행과 같이 앉을 자리를 찾고 있다.',
-        choices: [
-          ['12번 마우스 문의부터 확인한다', '게임 이용에 바로 영향을 주는 문제를 먼저 살핀다. 카운터와 음식 주문도 접수됐다고 알려두면 기다리는 손님이 상황을 알 수 있다.'],
-          ['18번 라면 조리부터 시작한다', '조리 시간은 줄일 수 있다. 다만 게임이 진행 중인 손님은 조리하는 동안 계속 기다려야 하니 동료에게 12번 확인을 부탁할 수 있다.'],
-          ['카운터에서 붙어 있는 자리를 먼저 확인한다', '빈자리 확인이 금방 끝난다면 대기를 하나 줄일 수 있다. 확인이 길어질 것 같다면 12번 손님 상태를 먼저 확인하거나 동료에게 맡긴다.']
-        ]
-      },
-      {
-        label: '문제 정의',
-        title: '“마우스가 안 움직여요.” 무엇을 물어볼까?',
-        prompt: '12번 좌석에 도착했다. 손님은 마우스를 움직여도 게임에서 반응이 없다고 말한다.',
-        choices: [
-          ['“게임 밖에서도 커서가 안 움직이나요?”', '고장이 의심되는 상황에서도 먼저 범위를 좁힐 수 있다. 이 경우 게임 밖에서는 커서가 움직였으므로, 게임 창 상태와 입력 설정을 확인할 이유가 생긴다.'],
-          ['“어느 화면에서, 언제부터 안 움직였나요?”', '어떤 일이 있었는지 손님이 설명할 수 있는 개방형 질문이다. 특정 화면에서만 문제가 있었다는 답을 들으면 발생 범위를 더 확인할 수 있다.'],
-          ['“마우스가 고장 난 거죠?”', '고장을 먼저 전제하는 유도 질문이다. 게임 밖에서도 같은 증상이 나오는지 추가로 확인하면 마우스를 바꿔야 할지 판단하기 쉽다.']
-        ]
-      },
-      {
-        label: '실행과 피드백',
-        title: '남은 요청을 어떻게 마무리할까?',
-        prompt: '게임 밖에서는 커서가 움직인다. 동료가 카운터로 돌아왔고, 음식 주문과 좌석 문의는 아직 대기 중이다.',
-        choices: [
-          ['동료에게 카운터 응대를 부탁하고, 게임에서 입력이 되는지 확인한다', '기다리는 손님에게 안내하면서 12번도 이어서 확인할 수 있다. 게임 화면에서 실제로 조작이 되는지 손님과 확인한 뒤, 동료와 음식 주문 진행 상태를 맞춘다.'],
-          ['동료에게 조리를 부탁하고, 카운터 손님에게 예상 대기를 안내한다', '조리와 안내를 동시에 진행할 수 있다. 12번으로 돌아가서는 게임에서 문제가 사라졌는지 확인하고, 계속 안 되면 다른 좌석을 제안할 수 있다.'],
-          ['게임 밖에서 커서가 움직이니 12번 요청을 완료 처리한다', '확인 범위가 좁아졌지만 게임 안의 문제가 해결됐는지는 아직 알 수 없다. 손님이 게임에서 직접 조작해 본 다음 요청을 닫는 게 좋다.']
-        ]
-      }
-    ];
-
-    const handoffs = [
-      '12번 손님에게 먼저 다가갔다.',
-      '음식 주문을 접수했다. 준비에 들어가기 전, 12번에 잠깐 들렀다.',
-      '카운터 손님에게 자리 확인을 예고하고 12번으로 갔다.'
-    ];
-
-    const label = document.querySelector('#step-label');
-    const title = document.querySelector('#game-title');
-    const prompt = document.querySelector('#prompt');
-    const options = document.querySelector('#options');
-    const feedback = document.querySelector('#feedback');
-    const feedbackTitle = document.querySelector('#feedback-title');
-    const feedbackText = document.querySelector('#feedback-text');
-    const next = document.querySelector('#next');
-    const recap = document.querySelector('#recap');
-    const markers = document.querySelectorAll('.progress span');
-    const answers = [];
-    let step = 0;
-
-    function renderStage() {
-      const stage = stages[step];
-      label.textContent = `${step + 1} / ${stages.length} · ${stage.label}`;
-      title.textContent = stage.title;
-      prompt.textContent = step === 1 ? `${handoffs[answers[0].index]} ${stage.prompt}` : stage.prompt;
-      markers.forEach((marker, index) => marker.classList.toggle('filled', index <= step));
-      options.replaceChildren();
-      options.hidden = false;
-      feedback.hidden = true;
-      recap.hidden = true;
-      next.hidden = true;
-      stage.choices.forEach(([choice, explanation], index) => {
-        const button = document.createElement('button');
-        const key = document.createElement('span');
-        button.type = 'button';
-        button.className = 'option';
-        button.setAttribute('aria-pressed', 'false');
-        key.className = 'code';
-        key.setAttribute('aria-hidden', 'true');
-        key.textContent = String.fromCharCode(65 + index);
-        button.append(key, document.createTextNode(choice));
-        button.addEventListener('click', () => {
-          answers[step] = { label: stage.label, choice, index };
-          options.querySelectorAll('button').forEach(option => {
-            option.setAttribute('aria-pressed', String(option === button));
-          });
-          feedbackTitle.textContent = stage.label;
-          feedback.hidden = false;
-          feedbackText.textContent = explanation;
-          next.textContent = step === stages.length - 1 ? '내 선택 돌아보기 →' : '다음 상황 →';
-          next.hidden = false;
-        });
-        options.append(button);
-      });
-    }
-
-    function renderRecap() {
-      label.textContent = '근무 완료';
-      title.textContent = '오늘은 이렇게 대응했어요';
-      prompt.textContent = '같은 상황에서도 손님이 얼마나 기다렸는지, 동료가 어디에 있는지에 따라 선택이 달라질 수 있어요.';
-      options.hidden = true;
-      feedback.hidden = true;
-      recap.replaceChildren();
-      answers.forEach(({ label: concept, choice }) => {
-        const item = document.createElement('li');
-        const heading = document.createElement('strong');
-        const description = document.createElement('p');
-        heading.textContent = concept;
-        description.textContent = choice;
-        item.append(heading, description);
-        recap.append(item);
-      });
-      recap.hidden = false;
-      next.textContent = '다시 체험하기 ↺';
-    }
-
-    next.addEventListener('click', () => {
-      if (step === stages.length) {
-        step = 0;
-        answers.length = 0;
-      } else {
-        step += 1;
-      }
-      if (step === stages.length) renderRecap();
-      else renderStage();
-      title.focus();
-    });
-
-    document.querySelector('.start').addEventListener('click', () => title.focus());
-    document.querySelector('.top a:last-child').addEventListener('click', () => {
-      document.querySelector('#lesson').open = true;
-    });
-    renderStage();
-  </script>
+  <footer><span>아르바이트 경험을 바탕으로 만든 가상 매장입니다.</span><a href="https://github.com/jinsiger-ship-it/what-is-one-plus-one">GitHub ↗</a></footer>
+</main>
+<dialog id="notes"><form method="dialog"><button class="close">닫기 ×</button></form>
+  <h2>왜 PC방을 만들었을까?</h2>
+  <p>저는 PC방에서 일하는 김민재입니다. 손님 세 명이 동시에 부르면 한 사람을 돕는 동안 다른 두 사람은 기다립니다. 그때 어떤 기준으로 움직이는지 직접 선택해 보도록 만들었습니다.</p>
+  <h3>현장 경험 + 수업 개념 = 체험</h3>
+  <p>일하면서 감으로 하던 판단을 질문과 선택지로 적었습니다. 경험으로 익힌 암묵지를 다른 사람이 읽고 연습할 수 있는 형식지로 바꾼 셈입니다. 여기에 게임의 선택과 재도전 방식을 결합했습니다.</p>
+  <h3>문제해결 5단계</h3>
+  <ol><li>상황 분석 — 게임 중인 손님, 조리 전 주문, 빈자리를 살핀다.</li><li>문제 정의 — 증상이 언제 어디서 나타나는지 질문한다.</li><li>목표 설정 — 손님이 원하는 완료 조건을 정한다.</li><li>해결안 선정 — 시간과 동료의 도움을 고려해 행동을 고른다.</li><li>실행과 피드백 — 손님의 반응을 확인하고 필요하면 다시 조치한다.</li></ol>
+  <h3>시간을 계산하는 방법</h3><p>세 요청은 21시에 도착합니다. 행동에 표시된 시간만 흐릅니다. 동료가 조리하는 3분은 다른 요청과 겹칠 수 있습니다. 대기 시간은 접수부터 첫 응대까지, 완료 시간은 접수부터 해결 확인까지입니다. 시간과 반응은 체험을 위해 설정했습니다.</p>
+  <small>「창의력과 문제해결」 2~6차시, 9~10차시, 14차시 참고</small>
+</dialog>
 </body>
 </html>

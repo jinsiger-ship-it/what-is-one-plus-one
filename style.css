@@ -1,0 +1,73 @@
+:root{--ink:#1b2037;--muted:#59617b;--line:#dce0ec;--accent:#5344ce;--orange:#ffac72;--mint:#75f4d0}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f2f3f9;font:16px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.28;letter-spacing:-.055em}
+h1{font-size:clamp(30px,3vw,46px)}
+h2{font-size:clamp(23px,2vw,31px)}
+button,a{color:inherit;font:inherit}
+button{cursor:pointer;background:none;border:0}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9472ff;outline-offset:3px}
+h2:focus{outline:none}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,main{width:min(94%,1480px);margin:auto}
+.bar,.intro,.mapbar,.mapfoot,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{min-height:66px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 italic 22px Arial;letter-spacing:-1px}
+.mark{display:grid;place-content:center;background:var(--accent);color:white;width:34px;height:34px;transform:skew(-9deg);border-radius:8px}
+nav,.stats,.controls{display:flex;align-items:center;gap:6px}
+nav button,.close{font-weight:700;font-size:14px;padding:8px 12px;border-radius:9px}
+nav button:hover,.close:hover{background:#eeedf9}
+.intro{padding:clamp(18px,3.4vh,38px) 0}
+.caption,footer,small,.stats{color:var(--muted);font-size:14px}
+.caption{margin-bottom:4px}
+.stats{gap:26px}
+.stats div+div{border-left:1px solid #ccd1e0;padding-left:26px}
+.stats strong{display:block;font:bold 26px Consolas,monospace;color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(365px,1fr);gap:20px;align-items:start}
+.map,.panel{border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #24254c0a}
+.map{position:sticky;top:12px;background:radial-gradient(ellipse at center,#393966,#171a34 74%);color:white}
+.mapbar,.mapfoot{padding:15px 22px}
+.mapbar strong{font-size:15px}
+i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);margin-right:6px}
+.controls{gap:1px;border:1px solid #565976;border-radius:10px;overflow:hidden}
+.controls button{background:#2c304f;padding:4px 11px;font-weight:700}
+.controls button:hover{background:#494e76}
+.controls button:last-child,.mapfoot{font-size:13px}
+.mapfoot{color:#d0d3ef}
+.viewport{position:relative;height:clamp(365px,min(39vw,calc(100vh - 330px)),590px);overflow:hidden;background-image:radial-gradient(#888add29 1px,transparent 1px);background-size:20px 20px}
+canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+canvas:active{cursor:grabbing}
+.pin{position:absolute;transform:translate(-50%,-100%);border-radius:10px;background:var(--orange);color:#291c2a;font-weight:800;font-size:14px;white-space:nowrap;padding:5px 13px;box-shadow:0 4px 14px #10112e88;transition:background .18s}
+.pin:after{content:"";position:absolute;bottom:-5px;left:calc(50% - 6px);width:12px;height:12px;transform:rotate(45deg);background:inherit}
+.pin:enabled:hover,.pin.hot,.pin.current{background:white;outline:3px solid var(--orange)}
+.pin:disabled{cursor:default}
+.pin.done{background:var(--mint)}
+.pin.pending{background:#c8bfff}
+.panel{background:white;padding:clamp(20px,2.2vw,36px);border:1px solid var(--line);min-height:clamp(475px,min(calc(39vw + 110px),calc(100vh - 220px)),700px)}
+.phase{color:var(--accent);font-size:14px;font-weight:800;margin-bottom:9px}
+#content{display:grid;gap:12px;margin-top:16px}
+.desc,dialog p,dialog li{color:var(--muted)}
+.choice,.primary,.secondary{width:100%;text-align:left;border-radius:13px;padding:14px 16px;font-weight:700;transition:background .16s,border-color .16s,transform .16s}
+.choice{display:flex;align-items:center;gap:12px;border:1px solid var(--line)}
+.choice:hover,.choice.hot{background:#f5f4ff;border-color:#a197ff;transform:translateY(-2px)}
+.choice small{display:block;font-weight:500;margin-top:2px}
+.choice .symbol{display:grid;place-content:center;flex:none;min-width:46px;height:46px;background:#eeecff;border-radius:12px;color:var(--accent);font:bold 19px Consolas,monospace}
+.choice .tail{margin-left:auto;flex:none;color:var(--accent);font-size:14px}
+.primary,.secondary{text-align:center;background:var(--accent);color:white}
+.primary:hover{background:#3c31a4}
+.secondary{background:#eeedf9;color:var(--accent)}
+.quote,.tip,.record{padding:14px 16px;border-radius:12px;background:#f1f2fa}
+.quote{font-weight:700;border-left:3px solid #9283ff}
+.tip{background:#ebf8f4;color:#205748;font-size:15px}
+.record summary{cursor:pointer;font-weight:bold}
+.record p{margin-top:8px;font-size:14px}
+footer{padding:18px 2px 30px}
+dialog{width:min(92%,620px);max-height:86vh;padding:28px;border:0;border-radius:20px;color:var(--ink)}
+dialog::backdrop{background:#10122bbb}
+dialog h3{margin:20px 0 6px}
+dialog p{margin:10px 0}
+dialog ol{padding-left:22px}
+.close{float:right}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.map{position:static}.viewport{height:clamp(235px,61vw,450px)}.panel{min-height:0}.stats{gap:10px}.stats div+div{padding-left:10px}.stats strong{font-size:19px}.bar,.intro{flex-wrap:wrap}.bar{padding:10px 0}.mapbar,.mapfoot{padding:10px 14px}.pin{padding:3px 8px;font-size:12px}nav button{padding:5px 7px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

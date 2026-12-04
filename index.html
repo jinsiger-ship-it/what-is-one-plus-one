@@ -3,180 +3,211 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="컴퓨터공학과 1학년 감자의 창의력과 문제해결 포트폴리오">
-  <title>1+1=? | 감자의 자기소개</title>
+  <meta name="description" content="손님 요청이 한꺼번에 들어왔다. 우선순위를 정하고, 문제를 확인하고, 동료와 역할을 나누는 PC방 알바 체험.">
+  <meta name="theme-color" content="#10111a">
+  <title>PC방 알바 체험 | 1+1=?</title>
   <style>
-    :root { color-scheme: light; --paper: #f7f6ee; --ink: #19241f; --muted: #4c5c51; --line: #d6dacb; --green: #d9f45e; --white: #fffef8; }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.75 'Pretendard', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
-    h1, h2, h3, p, figure, dl, dd { margin: 0; }
-    h2 { font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.22; letter-spacing: -.06em; }
-    h3 { line-height: 1.35; letter-spacing: -.035em; }
-    a { color: inherit; text-underline-offset: .22em; }
-    a:focus-visible, summary:focus-visible { outline: 3px solid #668200; outline-offset: 5px; }
-    .wrap { max-width: 75rem; margin-inline: auto; padding-inline: clamp(1.15rem, 5vw, 4rem); }
-    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; padding-block: 1.15rem; border-bottom: 1px solid var(--line); }
-    .brand { font: 700 1.25rem/1 monospace; text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; font-size: .86rem; font-weight: 700; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .hero { display: grid; grid-template-columns: 1fr .96fr; align-items: center; gap: clamp(1.9rem, 5vw, 5rem); padding-block: clamp(2.5rem, 8vw, 7.1rem); }
-    .eyebrow { font-size: .85rem; font-weight: 750; color: var(--muted); margin-bottom: .85rem; }
-    h1 { max-width: 14ch; font-size: clamp(2.6rem, 5.9vw, 5.3rem); line-height: 1.04; letter-spacing: -.085em; }
-    .intro { max-width: 34ch; margin-top: 1.25rem; color: var(--muted); }
-    .button { display: inline-block; padding: .64rem 1.1rem; border-radius: .35rem; border: 1px solid var(--ink); background: var(--ink); color: var(--white); text-decoration: none; font-weight: 700; }
-    .button:hover { background: var(--green); color: var(--ink); }
-    .hero .button { margin-top: 1.45rem; }
-    .equation { position: relative; display: grid; align-content: center; min-height: 18rem; padding: 1.6rem; border-radius: .8rem; background-color: var(--ink); background-image: radial-gradient(#59665c 1px, transparent 1px); background-size: 20px 20px; text-align: center; color: var(--white); }
-    .equation strong { display: block; color: var(--green); font: 700 clamp(3.4rem, 9vw, 7.8rem)/1.1 monospace; letter-spacing: -.09em; }
-    .equation span { display: block; margin-top: .8rem; font-weight: 700; }
-    .section { border-top: 1px solid var(--line); padding-block: clamp(2.7rem, 7vw, 5.2rem); }
-    .section-head { max-width: 42rem; margin-bottom: 1.75rem; }
-    .section-head p { color: var(--muted); margin-top: .65rem; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .card { padding: 1.35rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--white); }
-    .card h3 { font-size: 1.3rem; margin-bottom: .6rem; }
-    .card p { color: var(--muted); }
-    .case { display: grid; grid-template-columns: 1fr .91fr; gap: clamp(1.2rem, 4vw, 3rem); align-items: start; }
-    details { border-bottom: 1px solid var(--line); }
-    details:first-child { border-top: 1px solid var(--line); }
-    summary { cursor: pointer; padding-block: .85rem; font-weight: 750; }
-    details p { padding: 0 0 .9rem 1.1rem; color: var(--muted); }
-    .evidence { padding: 1.35rem; border-radius: .7rem; background: var(--ink); color: var(--white); }
-    .evidence h3 { font-size: 1.32rem; margin-bottom: .25rem; }
-    .evidence p { font-size: .9rem; }
-    .bars { display: grid; gap: .5rem; margin-block: 1rem; }
-    .bars div { display: grid; grid-template-columns: 2.15rem 1fr 3.5rem; align-items: center; gap: .55rem; font-size: .88rem; }
-    .bars dd:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-    .bar-track { height: .62rem; border-radius: 1rem; background: #46564b; }
-    .bar-track span { display: block; height: 100%; border-radius: inherit; background: var(--green); }
-    .bars div:nth-child(n+3) span { background: #b3ccce; }
-    .evidence figcaption { font-size: .82rem; color: #d4ded3; }
-    .links { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .75rem; font-size: .87rem; }
-    .note { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding: 1.3rem; background: #eaf1d7; border-radius: .7rem; }
-    .note h3 { margin-bottom: .55rem; }
-    .note p { color: var(--muted); }
-    .footer { padding-block: 1.35rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
-    .footer p { font-size: .87rem; }
-    @media (max-width: 720px) {
-      .hero, .cards, .case, .note { grid-template-columns: 1fr; }
-      .equation { min-height: 13rem; }
-      h1 { max-width: 16ch; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    :root{color-scheme:dark;--bg:#10111a;--panel:#181b28;--border:#35394c;--text:#f3f3fa;--muted:#b5bbd0;--lime:#ddff6b;--blue:#9faaff;--dark:#191e12}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 'Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+    h1,h2,h3,p,ol,ul,dl,dd{margin:0} h1,h2,h3{line-height:1.18;letter-spacing:-.055em} a{color:inherit;text-underline-offset:.2em} [hidden]{display:none!important}
+    button{font:inherit;cursor:pointer} button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px} h2[tabindex]:focus{outline:none}
+    .wrap{width:min(100% - 2.5rem,68rem);margin-inline:auto} .top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:1.2rem;border-bottom:1px solid var(--border)}
+    .brand,.code,.step-label{font-family:ui-monospace,Consolas,monospace} .brand{color:var(--lime);font-weight:800;font-size:1.25rem;text-decoration:none} .top a:last-child{color:var(--muted);font-size:.9rem}
+    .hero{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(2rem,7vw,6rem);align-items:center;padding-block:clamp(2.8rem,7vw,6rem)}
+    h1{font-size:clamp(3.25rem,8vw,6.5rem);line-height:.98} h1 span{color:var(--lime);display:block;margin-top:.14em} .hero p{margin-top:1.35rem;max-width:34ch;color:var(--muted)}
+    .start,.next{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--lime);color:var(--dark);padding:.72rem 1.2rem;border:1px solid var(--lime);border-radius:.55rem;font-weight:800;text-decoration:none}
+    .start{margin-top:1.45rem} .start:hover,.next:hover{background:#efffae} .time{font-size:.85rem;color:var(--muted);margin-left:.7rem}
+    .floor{background:linear-gradient(145deg,#232639,#171926 69%);border:1px solid var(--border);border-radius:1.15rem;padding:clamp(1rem,4vw,1.8rem);box-shadow:0 16px 48px #07080e80}
+    .floor-head{display:flex;justify-content:space-between;gap:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border);font-size:.85rem;color:var(--muted)} .floor-head strong{color:var(--text)}
+    .seats{margin-block:1.45rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.seat{display:grid;place-content:center;text-align:center;min-height:4rem;border:1px solid var(--border);border-radius:.55rem;color:var(--muted);background:#141622;font-size:.83rem}.seat b{font-size:1rem}.seat.issue{color:#ffbfd1;border-color:#a65b77;background:#352438}.seat.order{color:var(--lime);border-color:#6d803d;background:#282d23}
+    .counter{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;border:1px dashed #626a84;border-radius:.55rem;color:var(--blue);font-size:.83rem}
+    .experience{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:1.2rem;padding-block:2rem 3rem;border-top:1px solid var(--border);scroll-margin-top:1rem;align-items:start}
+    .game,.queue{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:1rem;padding:clamp(1rem,3vw,2rem)} .queue{padding:1.15rem}
+    .step-label{color:var(--lime);font-size:.85rem;margin-bottom:.5rem}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-bottom:1.4rem}.progress span{height:.3rem;border-radius:1rem;background:var(--border)}.progress .filled{background:var(--lime)}
+    h2{font-size:clamp(1.55rem,4vw,2.2rem)} h3{font-size:1.18rem}.prompt{color:var(--muted);margin-top:.75rem}.options{display:grid;gap:.6rem;margin-top:1.05rem}
+    .option{display:flex;align-items:baseline;gap:.7rem;width:100%;padding:.78rem .85rem;border:1px solid var(--border);border-radius:.55rem;background:#12141f;color:var(--text);text-align:left}.option:hover:enabled{border-color:var(--blue)}.option:disabled{cursor:default;color:var(--muted)}.option[aria-pressed=true]{border-color:var(--lime);background:#293020;color:var(--text)}.option .code{color:var(--blue);font-size:.85rem;min-width:1rem}
+    .feedback{margin-top:1rem;padding:.85rem 1rem;border-left:3px solid var(--lime);background:#252c24;border-radius:0 .5rem .5rem 0}.feedback p{margin-top:.3rem;color:#e0e7d6}.next{margin-top:1.05rem}.queue ul{list-style:none;padding:0;margin-top:.65rem}.queue li{padding:.7rem 0;border-top:1px solid var(--border)}.queue li b{display:block;color:var(--blue);font-size:.85rem}.queue li span{font-size:.91rem}.queue small{display:block;color:var(--muted);padding-top:.65rem;border-top:1px solid var(--border)}
+    .recap{list-style:none;padding:0;margin-top:1rem}.recap li{padding:.7rem 0;border-top:1px solid var(--border)}.recap strong{display:block;color:var(--lime);font-size:.86rem}.recap p{color:var(--muted)}
+    .lesson{border-top:1px solid var(--border);padding-block:2rem 3.5rem;scroll-margin-top:1rem}.lesson summary{cursor:pointer;font-weight:750;font-size:1.12rem}.lesson dl{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem}.lesson dl div{border:1px solid var(--border);border-radius:.65rem;padding:.8rem}.lesson dt{font-weight:750;color:var(--blue)}.lesson dd,.lesson p{color:var(--muted);font-size:.9rem}.lesson p{margin-top:.8rem}.footer{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--border);padding-block:1.15rem 1.7rem;color:var(--muted);font-size:.85rem}
+    @media(max-width:46rem){.hero,.experience{grid-template-columns:1fr}.hero{gap:1.5rem}.floor{max-width:36rem}.lesson dl{grid-template-columns:1fr}.queue{grid-row:1}.queue ul{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}}
+    @media(max-width:23rem){.wrap{width:calc(100% - 1.5rem)}.queue ul{grid-template-columns:1fr}.time{display:block;margin:.45rem 0 0}}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="top">
-      <a class="brand" href="#intro" aria-label="1 더하기 1은 물음표, 처음으로">1+1=?</a>
-      <nav aria-label="페이지 메뉴">
-        <a href="#about">나를 소개합니다</a>
-        <a href="#case">문제를 푼 경험</a>
-        <a href="#next">다음에 해볼 일</a>
-      </nav>
-    </header>
-    <main>
-      <section class="hero" id="intro" aria-labelledby="title">
+    <header class="top"><a class="brand" href="#top">1+1=?</a><a href="#lesson">수업 개념 보기</a></header>
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
         <div>
-          <p class="eyebrow">감자 · 컴퓨터공학과 1학년</p>
-          <h1 id="title">질문으로 시작하는 자기소개</h1>
-          <p class="intro">학교에서는 코드를 배우고, 아르바이트에서는 맡은 일을 끝까지 챙기려고 합니다. 수업에서 배운 창의력과 문제해결을 제 경험에 대입해 봤습니다.</p>
-          <a class="button" href="#about">내 이야기 보기 ↓</a>
+          <h1 id="title">PC방 알바<span>5분 체험</span></h1>
+          <p>손님 요청 세 가지가 한꺼번에 들어왔다. 동료 한 명과 근무 중인 당신은 무슨 일부터 처리할까?</p>
+          <a class="start" href="#experience">근무 시작하기 <span aria-hidden="true">↓</span></a><span class="time">선택 3번 · 제한 시간 없음</span>
         </div>
-        <div class="equation">
-          <strong>1+1=?</strong>
-          <span>수업에서 배운 개념 + 내가 겪은 일</span>
-        </div>
-      </section>
-
-      <section class="section" id="about" aria-labelledby="about-title">
-        <header class="section-head">
-          <h2 id="about-title">나를 소개하는 세 가지 조합</h2>
-        </header>
-        <div class="cards">
-          <article class="card">
-            <h3>책임감 + 꾸준함</h3>
-            <p>제 강점은 꾸준함과 책임감입니다. PC방에서 아르바이트할 때도 제가 맡은 일을 끝까지 챙기는 데서 이런 성격이 드러납니다.</p>
-          </article>
-          <article class="card">
-            <h3>막힌 코드 + 구체적인 질문</h3>
-            <p>자바에서 숫자의 자릿수 합을 구하는 문제를 풀 때, 문자열로 바꾸면 안 된다는 조건을 짚고 제가 작성한 코드와 함께 힌트를 구했습니다. 어디까지 풀었고 어떤 조건에서 막혔는지 정리하는 게 제 공부에 도움이 됩니다.</p>
-          </article>
-          <article class="card">
-            <h3>자기소개 + GitHub</h3>
-            <p>수업에서 배운 융합은 익숙한 요소를 새롭게 결합하는 방법입니다. 코드를 올리던 GitHub에 제 이야기와 실제 작업물을 함께 담으면, 제가 어떤 사람인지 작업 과정으로도 보여줄 수 있다고 생각했습니다.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section" id="case" aria-labelledby="case-title">
-        <header class="section-head">
-          <h2 id="case-title">다른 PC에서도 발표할 수 있을까?</h2>
-          <p>대학가와 업무지구의 지하철 이용 패턴을 비교한 과제입니다. 제 분석 결과를 발표할 때 생길 수 있는 문제를 수업의 문제해결 5단계로 돌아봤습니다.</p>
-        </header>
-        <div class="case">
-          <div>
-            <details open>
-              <summary>1. 상황 분석</summary>
-              <p>Colab 노트북을 보여주며 발표할 계획이었고, 발표에는 다른 PC를 써야 했습니다. 이전에 그래프를 그리는 라이브러리에서 오류를 겪은 적이 있었습니다.</p>
-            </details>
-            <details>
-              <summary>2. 문제 정의</summary>
-              <p>발표 환경이 바뀌었을 때 데이터나 실행 환경을 다시 준비해야 하면, 정작 발표 시간에 그래프를 보여주기 어려울 수 있었습니다.</p>
-            </details>
-            <details>
-              <summary>3. 목표 설정</summary>
-              <p>발표 중에는 대표 결과를 바로 띄우고, 분석 과정이 궁금한 사람은 노트북으로 들어가 재실행할 수 있게 하고 싶었습니다.</p>
-            </details>
-            <details>
-              <summary>4. 해결안 선정</summary>
-              <p>원본 CSV를 발표 PC에서 다시 받는 방법, Colab을 실행하는 방법, GitHub에서 결과를 읽는 방법을 생각해 봤습니다. 발표와 재실행에 필요한 준비가 달라서 GitHub에 그래프와 Colab 링크를 한곳에 두는 방법을 골랐습니다.</p>
-            </details>
-            <details>
-              <summary>5. 실행과 피드백</summary>
-              <p>GitHub README에 그래프와 해석을 넣고, Colab에서 압축 데이터를 불러오도록 정리했습니다. 제 작업을 확인하는 기준도 생겼습니다. 처음 보는 사람이 링크만 열어 결과를 이해할 수 있는지 살펴보는 것입니다.</p>
-            </details>
+        <div class="floor" aria-label="PC방 좌석 현황">
+          <div class="floor-head"><strong>좌석 현황</strong><time class="code" datetime="19:40">19:40</time></div>
+          <div class="seats" aria-label="12번 마우스 문의, 18번 음식 주문">
+            <div class="seat"><b>11</b>이용 중</div><div class="seat issue"><b>12</b>마우스 문의</div><div class="seat"><b>13</b>이용 중</div>
+            <div class="seat"><b>16</b>이용 중</div><div class="seat"><b>17</b>빈자리</div><div class="seat order"><b>18</b>음식 주문</div>
           </div>
-          <figure class="evidence">
-            <h3>주말에도 비슷하게 이용했을까?</h3>
-            <p>주중 하루 평균 이용량을 100%로 놓고 본 주말 이용량</p>
-            <dl class="bars">
-              <div><dt>신촌</dt><dd class="bar-track" aria-hidden="true"><span style="width:79.2%"></span></dd><dd>79.2%</dd></div>
-              <div><dt>이대</dt><dd class="bar-track" aria-hidden="true"><span style="width:63%"></span></dd><dd>63.0%</dd></div>
-              <div><dt>역삼</dt><dd class="bar-track" aria-hidden="true"><span style="width:30.2%"></span></dd><dd>30.2%</dd></div>
-              <div><dt>선릉</dt><dd class="bar-track" aria-hidden="true"><span style="width:36.6%"></span></dd><dd>36.6%</dd></div>
-            </dl>
-            <figcaption>2026년 상반기 서울 지하철 2호선 네 역을 비교했습니다. 업무지구로 고른 역삼과 선릉에서 주말 이용량이 더 크게 줄었습니다.</figcaption>
-            <div class="links">
-              <a href="https://github.com/jinsiger-ship-it/DA_Report">분석 과정과 그래프 보기 ↗</a>
-              <a href="https://colab.research.google.com/github/jinsiger-ship-it/DA_Report/blob/main/subway_analysis.ipynb">Colab 열기 ↗</a>
-            </div>
-          </figure>
+          <div class="counter"><strong>카운터</strong><span>좌석 문의 1건</span></div>
         </div>
       </section>
-
-      <section class="section" id="next" aria-labelledby="next-title">
-        <header class="section-head">
-          <h2 id="next-title">다음 과제에서는 시작을 앞당기고 싶습니다</h2>
-          <p>저는 과제에 손을 대기까지 시간이 걸리는 편입니다. 수업에서 배운 미래지향적 질문과 GROW 모델을 다음 과제의 첫날에 적용해 보려고 합니다.</p>
-        </header>
-        <div class="note">
-          <div>
-            <h3>어디서부터 시작할 수 있을까?</h3>
-            <p>완성해야 할 결과를 먼저 확인하고(목표), 시작을 미루는 이유를 적어 보겠습니다(현실).</p>
-          </div>
-          <div>
-            <h3>과제를 받은 날에 할 일</h3>
-            <p>예시 찾기, 목차 짜기, 파일 만들기 중 하나를 고르고(대안), 15분 안에 첫 작업을 시작하겠습니다(실행 의지).</p>
-          </div>
+      <section class="experience" id="experience" aria-labelledby="game-title">
+        <div class="game">
+          <p class="step-label" id="step-label">1 / 3 · 우선순위</p>
+          <div class="progress" aria-hidden="true"><span class="filled"></span><span></span><span></span></div>
+          <h2 id="game-title" tabindex="-1">어떤 요청부터 처리할까?</h2>
+          <p class="prompt" id="prompt">12번 손님은 방금 게임을 시작했고, 18번 음식은 아직 조리 전이다. 카운터 손님은 일행과 같이 앉을 자리를 찾고 있다.</p>
+          <div class="options" id="options" role="group" aria-labelledby="game-title"></div>
+          <div class="feedback" id="feedback" role="status" hidden><strong id="feedback-title"></strong><p id="feedback-text"></p></div>
+          <ol class="recap" id="recap" hidden></ol>
+          <button class="next" id="next" type="button" hidden>다음 상황 →</button>
+          <noscript><p class="prompt">선택지를 사용하려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
         </div>
+        <aside class="queue" aria-labelledby="queue-title">
+          <h3 id="queue-title">처음 들어온 요청</h3>
+          <ul><li><b>12번 좌석</b><span>“마우스가 안 움직여요.”</span></li><li><b>18번 좌석</b><span>“라면 하나 주문할게요.”</span></li><li><b>카운터</b><span>“두 명 붙어 앉을 수 있어요?”</span></li></ul>
+          <small>아르바이트 경험을 바탕으로 구성한 가상 상황이에요.</small>
+        </aside>
       </section>
+      <details class="lesson" id="lesson">
+        <summary>내 선택은 수업의 어떤 개념과 연결될까?</summary>
+        <dl>
+          <div><dt>상황 분석</dt><dd>요청의 중요도와 긴급성을 살피고, 당장 확인해야 하는 일을 고른다.</dd></div>
+          <div><dt>문제 정의</dt><dd>마우스가 안 된다는 말에서 시작해 발생 범위를 확인하고, 가능한 원인을 좁힌다.</dd></div>
+          <div><dt>해결안 · 실행과 피드백</dt><dd>동료와 역할을 나누거나 대기 시간을 알리고, 조치 뒤에 문제가 해결됐는지 확인한다.</dd></div>
+        </dl>
+        <p>참고 · 「창의력과 문제해결」 5~6차시(상황 분석과 문제 정의), 9~10차시(질문, 실행과 피드백)</p>
+      </details>
     </main>
-    <footer class="footer">
-      <p>수업 개념은 <cite>창의력과 문제해결</cite> 1~6차시와 9~14차시 학습 노트를 참고했습니다.</p>
-    </footer>
+    <footer class="footer"><span>김민재 · 창의력과 문제해결</span><a href="https://github.com/jinsiger-ship-it/what-is-one-plus-one">GitHub에서 보기 ↗</a></footer>
   </div>
+  <script>
+    const stages = [
+      {
+        label: '우선순위',
+        title: '어떤 요청부터 처리할까?',
+        prompt: '12번 손님은 방금 게임을 시작했고, 18번 음식은 아직 조리 전이다. 카운터 손님은 일행과 같이 앉을 자리를 찾고 있다.',
+        choices: [
+          ['12번 마우스 문의부터 확인한다', '게임 이용에 바로 영향을 주는 문제를 먼저 살핀다. 카운터와 음식 주문도 접수됐다고 알려두면 기다리는 손님이 상황을 알 수 있다.'],
+          ['18번 라면 조리부터 시작한다', '조리 시간은 줄일 수 있다. 다만 게임이 진행 중인 손님은 조리하는 동안 계속 기다려야 하니 동료에게 12번 확인을 부탁할 수 있다.'],
+          ['카운터에서 붙어 있는 자리를 먼저 확인한다', '빈자리 확인이 금방 끝난다면 대기를 하나 줄일 수 있다. 확인이 길어질 것 같다면 12번 손님 상태를 먼저 확인하거나 동료에게 맡긴다.']
+        ]
+      },
+      {
+        label: '문제 정의',
+        title: '“마우스가 안 움직여요.” 무엇을 물어볼까?',
+        prompt: '12번 좌석에 도착했다. 손님은 마우스를 움직여도 게임에서 반응이 없다고 말한다.',
+        choices: [
+          ['“게임 밖에서도 커서가 안 움직이나요?”', '고장이 의심되는 상황에서도 먼저 범위를 좁힐 수 있다. 이 경우 게임 밖에서는 커서가 움직였으므로, 게임 창 상태와 입력 설정을 확인할 이유가 생긴다.'],
+          ['“어느 화면에서, 언제부터 안 움직였나요?”', '어떤 일이 있었는지 손님이 설명할 수 있는 개방형 질문이다. 특정 화면에서만 문제가 있었다는 답을 들으면 발생 범위를 더 확인할 수 있다.'],
+          ['“마우스가 고장 난 거죠?”', '고장을 먼저 전제하는 유도 질문이다. 게임 밖에서도 같은 증상이 나오는지 추가로 확인하면 마우스를 바꿔야 할지 판단하기 쉽다.']
+        ]
+      },
+      {
+        label: '실행과 피드백',
+        title: '남은 요청을 어떻게 마무리할까?',
+        prompt: '게임 밖에서는 커서가 움직인다. 동료가 카운터로 돌아왔고, 음식 주문과 좌석 문의는 아직 대기 중이다.',
+        choices: [
+          ['동료에게 카운터 응대를 부탁하고, 게임에서 입력이 되는지 확인한다', '기다리는 손님에게 안내하면서 12번도 이어서 확인할 수 있다. 게임 화면에서 실제로 조작이 되는지 손님과 확인한 뒤, 동료와 음식 주문 진행 상태를 맞춘다.'],
+          ['동료에게 조리를 부탁하고, 카운터 손님에게 예상 대기를 안내한다', '조리와 안내를 동시에 진행할 수 있다. 12번으로 돌아가서는 게임에서 문제가 사라졌는지 확인하고, 계속 안 되면 다른 좌석을 제안할 수 있다.'],
+          ['게임 밖에서 커서가 움직이니 12번 요청을 완료 처리한다', '확인 범위가 좁아졌지만 게임 안의 문제가 해결됐는지는 아직 알 수 없다. 손님이 게임에서 직접 조작해 본 다음 요청을 닫는 게 좋다.']
+        ]
+      }
+    ];
+
+    const handoffs = [
+      '12번 손님에게 먼저 다가갔다.',
+      '음식 주문을 접수했다. 준비에 들어가기 전, 12번에 잠깐 들렀다.',
+      '카운터 손님에게 자리 확인을 예고하고 12번으로 갔다.'
+    ];
+
+    const label = document.querySelector('#step-label');
+    const title = document.querySelector('#game-title');
+    const prompt = document.querySelector('#prompt');
+    const options = document.querySelector('#options');
+    const feedback = document.querySelector('#feedback');
+    const feedbackTitle = document.querySelector('#feedback-title');
+    const feedbackText = document.querySelector('#feedback-text');
+    const next = document.querySelector('#next');
+    const recap = document.querySelector('#recap');
+    const markers = document.querySelectorAll('.progress span');
+    const answers = [];
+    let step = 0;
+
+    function renderStage() {
+      const stage = stages[step];
+      label.textContent = `${step + 1} / ${stages.length} · ${stage.label}`;
+      title.textContent = stage.title;
+      prompt.textContent = step === 1 ? `${handoffs[answers[0].index]} ${stage.prompt}` : stage.prompt;
+      markers.forEach((marker, index) => marker.classList.toggle('filled', index <= step));
+      options.replaceChildren();
+      options.hidden = false;
+      feedback.hidden = true;
+      recap.hidden = true;
+      next.hidden = true;
+      stage.choices.forEach(([choice, explanation], index) => {
+        const button = document.createElement('button');
+        const key = document.createElement('span');
+        button.type = 'button';
+        button.className = 'option';
+        button.setAttribute('aria-pressed', 'false');
+        key.className = 'code';
+        key.setAttribute('aria-hidden', 'true');
+        key.textContent = String.fromCharCode(65 + index);
+        button.append(key, document.createTextNode(choice));
+        button.addEventListener('click', () => {
+          answers[step] = { label: stage.label, choice, index };
+          options.querySelectorAll('button').forEach(option => {
+            option.setAttribute('aria-pressed', String(option === button));
+          });
+          feedbackTitle.textContent = stage.label;
+          feedback.hidden = false;
+          feedbackText.textContent = explanation;
+          next.textContent = step === stages.length - 1 ? '내 선택 돌아보기 →' : '다음 상황 →';
+          next.hidden = false;
+        });
+        options.append(button);
+      });
+    }
+
+    function renderRecap() {
+      label.textContent = '근무 완료';
+      title.textContent = '오늘은 이렇게 대응했어요';
+      prompt.textContent = '같은 상황에서도 손님이 얼마나 기다렸는지, 동료가 어디에 있는지에 따라 선택이 달라질 수 있어요.';
+      options.hidden = true;
+      feedback.hidden = true;
+      recap.replaceChildren();
+      answers.forEach(({ label: concept, choice }) => {
+        const item = document.createElement('li');
+        const heading = document.createElement('strong');
+        const description = document.createElement('p');
+        heading.textContent = concept;
+        description.textContent = choice;
+        item.append(heading, description);
+        recap.append(item);
+      });
+      recap.hidden = false;
+      next.textContent = '다시 체험하기 ↺';
+    }
+
+    next.addEventListener('click', () => {
+      if (step === stages.length) {
+        step = 0;
+        answers.length = 0;
+      } else {
+        step += 1;
+      }
+      if (step === stages.length) renderRecap();
+      else renderStage();
+      title.focus();
+    });
+
+    document.querySelector('.start').addEventListener('click', () => title.focus());
+    document.querySelector('.top a:last-child').addEventListener('click', () => {
+      document.querySelector('#lesson').open = true;
+    });
+    renderStage();
+  </script>
 </body>
 </html>

@@ -1,7 +1,9 @@
-# what-is-one-plus-one
+# 1+1=? · PC방 알바 5분 체험
 
-## 1+1=? · 자기소개 포트폴리오
+**[PC방 알바 체험 시작하기](https://jinsiger-ship-it.github.io/what-is-one-plus-one/)**
 
-**[포트폴리오 웹페이지 바로가기](https://jinsiger-ship-it.github.io/what-is-one-plus-one/)**
+손님 요청 세 가지가 동시에 들어온 가상 상황에서 우선순위를 정하고, 마우스 문의에 어떤 질문을 할지 고르고, 남은 요청을 동료와 어떻게 처리할지 결정합니다. 선택할 때마다 수업 개념과 연결된 피드백이 나오며, 마지막에 고른 답을 다시 볼 수 있습니다.
 
-웹페이지는 GitHub Pages가 배포된 뒤 열립니다. [HTML 파일 보기](./index.html)
+창의력과 문제해결 수업 과제 · 김민재
+
+[HTML 소스 보기](./index.html)
